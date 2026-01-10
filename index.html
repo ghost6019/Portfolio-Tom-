@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    nav a {
+      color: #f1f5f9;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #a78bfa;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      padding: 120px 20px 80px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2em;
+      opacity: 0.9;
+    }
+
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    h2 {
+      font-size: 2.2em;
+      color: #7c3aed;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #a78bfa;
+    }
+
+    .contact a {
+      color: #7c3aed;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer {
+      background: #111827;
+      color: #94a3b8;
+      text-align: center;
+      padding: 30px;
+      margin-top: 60px;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease;
+    }
+
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Présentation */
+    .profil-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .profil-container img {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #7c3aed;
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+    }
+
+    .profil-text {
+      flex: 1;
+      min-width: 280px;
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    /* Badges compétences */
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .badges span {
+      background: #334155;
+      color: #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.95em;
+      font-weight: 500;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2em; }
+      nav { flex-wrap: wrap; gap: 10px; padding: 10px; }
+      .profil-container { flex-direction: column; text-align: center; }
+    }
+
+    #stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* met le fond derrière tout ton contenu */
+  background: black;
+}
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#apropos">À propos</a>
+    <a href="#competences">Compétences</a>
+    <a href="#projets">Projets</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+
+  <!-- À PROPOS -->
+  <section id="apropos" class="fade-in">
+    <h2>À propos de moi</h2>
+    <div class="profil-container">
+      <img src="moi.png" alt="Ma photo" />
+      <div class="profil-text">
+        Bonjour ! Je m'appelle <strong>Tom</strong>, étudiant en BTS CRSA. je m’intéresse à la conception, la programmation et la mise en service de systèmes automatisés, j'aime relever des défis techniques, apprendre de nouvelles technologies et travailler en équipe.  
+        <br/><br/>
+        Bien plus qu'un passionné de technologies, j’aime comprendre le fonctionnement des systèmes techniques et trouver des solutions efficaces aux problèmes rencontrés. 💻
+        <p style="text-align:center; margin-top:20px;">
+          <div class="cv-button">
+            <a href="CV Logez Tom .pdf" download>Télécharger mon CV 📄</a>
+          </div>
+      </div>
+    </div>
+  </section>
+
+<!-- MON ESPACE DE TRAVAIL -->
+<section id="espace-travail" class="fade-in">
+  <h2>Mon Espace de Travail</h2>
+  <div class="workspace-container">
+    <img src="espacetra.jpg" alt="Photo de mon bureau" class="workspace-img">
+    <p class="workspace-text">
+      Voici mon bureau où je développe, j'administre et je construis mes projets.
+      Un environnement qui me permet d'être productif, organisé et toujours prêt à relever de nouveaux défis 🔧💻
+    </p>
+  </div>
+</section>
+
+<style>
+  /* MON ESPACE DE TRAVAIL */
+#espace-travail {
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+}
+
+.workspace-container {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.workspace-img {
+  width: 100%;
+  max-width: 1000px; /* avant 800px */
+  height: auto;
+  aspect-ratio: 16 / 6; /* format large, comme une bannière */
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+
+.workspace-img:hover {
+  transform: scale(1.02);
+}
+
+.workspace-text {
+  font-size: 1.1em;
+  color: #cbd5e1;
+  max-width: 700px;
+}
+
+</style>
+
+
+<style>
+ 
+ .profil-container {
+  margin-top: 10px;
+  text-align: left;
+ }
+ .cv-button {
+  margin-top: 40px;
+  text-align: left;
+}
+
+.cv-button a {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 2px solid #7c3aed;
+  border-radius: 50px;
+  color: #7c3aed;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 1.1em;
+}
+
+.cv-button a:hover {
+  background-color: #7c3aed;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+</style>
+
+
+  <!-- COMPÉTENCES -->
+  <section id="competences" class="fade-in">
+    <h2>Mes Compétences Techniques</h2>
+  
+    <div class="competence-grid">
+      <div class="competence-card">
+        <h3>SHOPIFY</h3>
+        <img src="Shopify-Emblem.png" alt="Réseau" />
+        <p>Dropshipping</p>
+      </div>
+  
+      <div class="competence-card">
+        <h3>OFFICE 365</h3>
+        <img src="office360.png" alt="Réseau" />
+        <p>créer/éditer</p>
+      </div>
+
+      <div class="competence-card">
+        <h3>SOLIDWORKS</h3>
+        <img src="solidworks.png" alt="Systèmes" />
+        <p>Modélisation 3D</p>
+      </div>
+  
+      <div class="competence-card">
+        <h3>FIGMA</h3>
+        <img src="Figma.png" alt="Sécurité" />
+        <p>Maquette Page D'accueil</p>
+      </div>
+
+      <div class="competence-card">
+        <h3>CANVA</h3>
+        <img src="Canva-icon.png" alt="Systèmes" />
+        <p>Design</p>
+      </div>
+
+      <div class="competence-card">
+        <h3>AI</h3>
+        <img src="ia.png" alt="Systèmes" />
+        <p>Outils Technologiques</p>
+      </div>
+
+      <div class="competence-card">
+        <h3>BLENDER</h3>
+        <img src="blender.png" alt="Systèmes" />
+        <p>Modélisation 3D</p>
+      </div>
+
+      <div class="competence-card">
+        <h3>CAPCUT</h3>
+        <img src="capcut.png" alt="Systèmes" />
+        <p>Montage Vidéo</p>
+      </div>
+
+      <div class="competence-card">
+        <h3>FLAIR AI</h3>
+        <img src="flair.png" alt="Systèmes" />
+        <p>Montage Photo</p>
+      </div>
+
+      <div class="competence-card">
+        <h3>MACHINE EXPERT BASIC</h3>
+        <img src="machine.png" alt="Systèmes" />
+        <p>Automatisation / Programmation</p>
+      </div>
+
+      <div class="competence-card">
+        <h3>ROBOGUIDE</h3>
+        <img src="roboguide.png" alt="Systèmes" />
+        <p>Simulation robotique</p>
+      </div>
+
+      <div class="competence-card">
+        <h3>EDITSAB</h3>
+        <img src="grafcet.png" alt="Systèmes" />
+        <p>Éditeur de GRAFCET</p>
+      </div>
+
+    </div>
+  </section>
+  
+  
+  <style>
+  .competence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.competence-card {
+  background: #1e293b;
+  border-radius: 15px;
+  padding: 30px 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+
+.competence-card:hover {
+  transform: translateY(-5px);
+}
+
+.competence-card h3 {
+  font-size: 1.4em;
+  color: #a78bfa;
+  margin-bottom: 15px;
+}
+
+.competence-card img {
+  width: 90px;
+  height: 90px;
+  margin-bottom: 15px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 3px #7c3aed99);
+}
+
+.competence-card p {
+  color: #cbd5e1;
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .competence-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+  </style>
+
+<!-- Mes PROJETS -->
+<section id="projets" class="fade-in">
+  <h2>Mes Réalisations</h2>
+
+  <!-- Partie 1 -->
+<div class="project-group">
+  <h3>SHOPIFY / DROPSHIPPING</h3>
+  <div class="main-image">
+    <img src="Image2shop.JPG" alt="Projet 1 principal">
+  </div>
+  <div class="sub-images">
+    <img src="image1.png" alt="Projet 1 image 1">
+    <img src="shop12.png" alt="Projet 1 image 2">
+    <img src="shop13.png" alt="Projet 1 image 3">
+    <img src="logo.png" alt="Projet 1 image 4">
+  </div>
+</div>
+
+  <!-- Partie 2 -->
+  <div class="project-group">
+    <h3>Modélisation</h3>
+    <div class="main-image">
+      <img src="carport1.png" alt="Projet 2 principal">
+    </div>
+    <div class="sub-images">
+      <img src="blender1.png" alt="Projet 2 image 1">
+      <img src="solidwk13.png" alt="Projet 2 image 2">
+    </div>
+  </div>
+
+
+  <!-- Partie 3 -->
+  <div class="project-group">
+    <h3>FIGMA</h3>
+    <div class="main-image">
+      <img src="figma2.png" alt="Projet 1 principal">
+      <img src="figma22.png" alt="Projet 1 principal">
+    </div>
+  </div>
+  
+  <!--projet PC-->
+  <div class="project-group">
+    <h3>Montage PC</h3>
+    <div class="main-image">
+    <div class="sub-images">
+      <img src="imagePC1.png" alt="Projet 1 image 1">
+      <img src="imagePC2.jpg" alt="Projet 1 image 2">
+      <img src="imagePC3.jpg" alt="Projet 1 image 3">
+      <img src="imagePC4.jpg" alt="Projet 1 image 4">
+    </div>
+</div>
+    
+
+  <div class="project-group">
+    <h3>Roboguide</h3>
+    <div class="main-image">
+      <img src="roboguide1.png" alt="Projet 1 principal">
+    </div>
+  </div>
+</section>
+
+
+<style>
+ /* Titres de section projets */
+#projets h2 {
+  text-align: center;
+  color: #7c3aed;
+  font-size: 2.4em;
+  margin-bottom: 60px;
+}
+
+/* Chaque groupe de projet */
+.project-group {
+  margin-bottom: 100px;
+  max-width: 1300px;
+  margin-inline: auto;
+}
+
+/* Titre de projet */
+.project-group h3 {
+  text-align: center;
+  color: #a78bfa;
+  font-size: 1.6em;
+  margin-bottom: 30px;
+}
+
+/* Grande image centrale */
+.main-image {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.main-image img {
+  width: 100%;
+  max-width: 1100px;
+  height: 600px;
+  object-fit: cover;
+  border-radius: 30px;
+  border: 4px solid #1e293b;
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.15);
+}
+
+/* Deux images en dessous */
+.sub-images {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.sub-images img {
+  width: 100%;
+  max-width: 420px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 4px solid #1e293b;
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.sub-images img:hover {
+  transform: scale(1.03);
+}
+
+/* Partie Projet 3 - deux colonnes */
+.project-duo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.project-block {
+  flex: 1 1 45%;
+}
+
+.project-block h3 {
+  color: #a78bfa;
+  font-size: 1.5em;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.project-block img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 4px solid #1e293b;
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.project-block img:hover {
+  transform: scale(1.03);
+}
+
+/* Animation hover sur les images */
+.sub-images img, 
+.main-image img, 
+.project-block img {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.sub-images img:hover, 
+.main-image img:hover, 
+.project-block img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(124, 58, 237, 0.6); /* Glow violet */
+}
+
+</style>
+
+
+<section>
+
+  <div class="project-group">
+    <h3>La création de ce site</h3>
+    <div class="main-image">
+      <img src="imageCCSA4.png" alt="Projet 2 principal">
+    </div>
+    <div class="sub-images">
+      <img src="imageCCSA.png" alt="Projet 2 image 1">
+      <img src="nextof.png" alt="Projet 2 image 2">
+    </div>
+  </div>
+
+</section>
+
+
+
+  <!-- CONTACT -->
+  <section id="contact" class="fade-in contact">
+    <h2>Me contacter</h2>
+    <p style="text-align:center;">📧 <a href="mailto:contact@monsio.fr">tom.logez@gmail.com</a><br>
+    🔗 <a href="https://www.linkedin.com/feed/?trk=onboarding-landing">LinkedIn</a> 
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2026 - Portfolio | Design by Moi 🚀
+  </footer>
+
+  <!-- Scroll animation JS -->
+  <script>
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.1 });
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+
+<style>
+/* Animation fade-up au scroll */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .fade-up.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  </style>
+
+<!-- 🌌 Fond animé d'étoiles violettes -->
+<canvas id="stars"></canvas>
+<script>
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const colors = ['#a66cff', '#c77dff', '#9d4edd', '#7b2cbf', '#5a189a'];
+
+const stars = Array.from({ length: 180 }, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  r: Math.random() * 1.8 + 0.2,
+  s: Math.random() * 0.3 + 0.05,
+  color: colors[Math.floor(Math.random() * colors.length)]
+}));
+
+function animate() {
+  const gradient = ctx.createRadialGradient(
+    canvas.width / 2, canvas.height / 2, 0,
+    canvas.width / 2, canvas.height / 2, canvas.width
+  );
+  gradient.addColorStop(0, '#0d001f');
+  gradient.addColorStop(1, '#000000');
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  stars.forEach(star => {
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+    ctx.fillStyle = star.color;
+    ctx.fill();
+    star.y += star.s;
+    if (star.y > canvas.height) {
+      star.y = 0;
+      star.x = Math.random() * canvas.width;
+    }
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+window.onresize = () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+};
+</script>
+  
+</body>
+</html>
